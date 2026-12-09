@@ -27,6 +27,10 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         f.write(SENTENCE + "\n")
     os.chmod(path, 0o644)
+    # Read back what we wrote: the graded file must be exactly this text.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written.strip() == stripped, "entry.txt does not match sentence"
 
 
 if __name__ == "__main__":
